@@ -1,7 +1,8 @@
-numpy
-pandas
-pyarrow
-requests
-scikit-learn
-matplotlib
-torch
+# Python 3.12. torch is the CUDA 12.8 build, see README for the install line.
+numpy==2.5.4
+pandas==3.1.2
+pyarrow==26.0.1
+requests==2.34.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+torch==2.11.0

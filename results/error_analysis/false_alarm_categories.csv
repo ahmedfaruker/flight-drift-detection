@@ -1,0 +1,3 @@
+detector,climb/descent,glitch,other,turn,total,clean_cases
+cumres_lstm_h64_z8,0,2,1,7,10,313
+physics_sum,1,2,0,1,4,313

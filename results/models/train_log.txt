@@ -1,0 +1,192 @@
+train windows 87883, val windows 31294, glitch segments left out of training: 68, device cuda
+  dense_h128_z16 epoch  1 train 0.1406 val 0.0373
+  dense_h128_z16 epoch  2 train 0.0276 val 0.0238
+  dense_h128_z16 epoch  3 train 0.0201 val 0.0190
+  dense_h128_z16 epoch  4 train 0.0162 val 0.0158
+  dense_h128_z16 epoch  5 train 0.0137 val 0.0138
+  dense_h128_z16 epoch  6 train 0.0123 val 0.0126
+  dense_h128_z16 epoch  7 train 0.0111 val 0.0113
+  dense_h128_z16 epoch  8 train 0.0101 val 0.0105
+  dense_h128_z16 epoch  9 train 0.0095 val 0.0101
+  dense_h128_z16 epoch 10 train 0.0090 val 0.0095
+  dense_h128_z16 epoch 11 train 0.0086 val 0.0092
+  dense_h128_z16 epoch 12 train 0.0083 val 0.0089
+  dense_h128_z16 epoch 13 train 0.0081 val 0.0088
+  dense_h128_z16 epoch 14 train 0.0079 val 0.0086
+  dense_h128_z16 epoch 15 train 0.0078 val 0.0085
+  dense_h128_z16 epoch 16 train 0.0077 val 0.0084
+  dense_h128_z16 epoch 17 train 0.0076 val 0.0083
+  dense_h128_z16 epoch 18 train 0.0075 val 0.0081
+  dense_h128_z16 epoch 19 train 0.0074 val 0.0081
+  dense_h128_z16 epoch 20 train 0.0073 val 0.0080
+  dense_h128_z16 epoch 21 train 0.0072 val 0.0079
+  dense_h128_z16 epoch 22 train 0.0072 val 0.0079
+  dense_h128_z16 epoch 23 train 0.0071 val 0.0078
+  dense_h128_z16 epoch 24 train 0.0071 val 0.0078
+  dense_h128_z16 epoch 25 train 0.0070 val 0.0078
+  dense_h128_z16 epoch 26 train 0.0070 val 0.0077
+  dense_h128_z16 epoch 27 train 0.0069 val 0.0077
+  dense_h128_z16 epoch 28 train 0.0069 val 0.0076
+  dense_h128_z16 epoch 29 train 0.0069 val 0.0076
+  dense_h128_z16 epoch 30 train 0.0069 val 0.0077
+  dense_h128_z16 epoch 31 train 0.0068 val 0.0076
+  dense_h128_z16 epoch 32 train 0.0068 val 0.0076
+  dense_h128_z16 epoch 33 train 0.0068 val 0.0075
+  dense_h128_z16 epoch 34 train 0.0067 val 0.0075
+  dense_h128_z16 epoch 35 train 0.0067 val 0.0075
+  dense_h128_z16 epoch 36 train 0.0067 val 0.0074
+  dense_h128_z16 epoch 37 train 0.0067 val 0.0074
+  dense_h128_z16 epoch 38 train 0.0066 val 0.0074
+  dense_h128_z16 epoch 39 train 0.0066 val 0.0074
+  dense_h128_z16 epoch 40 train 0.0066 val 0.0074
+  dense_h256_z32 epoch  1 train 0.1011 val 0.0270
+  dense_h256_z32 epoch  2 train 0.0205 val 0.0175
+  dense_h256_z32 epoch  3 train 0.0143 val 0.0134
+  dense_h256_z32 epoch  4 train 0.0111 val 0.0107
+  dense_h256_z32 epoch  5 train 0.0092 val 0.0092
+  dense_h256_z32 epoch  6 train 0.0078 val 0.0080
+  dense_h256_z32 epoch  7 train 0.0067 val 0.0070
+  dense_h256_z32 epoch  8 train 0.0061 val 0.0065
+  dense_h256_z32 epoch  9 train 0.0056 val 0.0061
+  dense_h256_z32 epoch 10 train 0.0052 val 0.0057
+  dense_h256_z32 epoch 11 train 0.0049 val 0.0054
+  dense_h256_z32 epoch 12 train 0.0046 val 0.0051
+  dense_h256_z32 epoch 13 train 0.0044 val 0.0050
+  dense_h256_z32 epoch 14 train 0.0042 val 0.0047
+  dense_h256_z32 epoch 15 train 0.0040 val 0.0046
+  dense_h256_z32 epoch 16 train 0.0039 val 0.0044
+  dense_h256_z32 epoch 17 train 0.0038 val 0.0044
+  dense_h256_z32 epoch 18 train 0.0036 val 0.0042
+  dense_h256_z32 epoch 19 train 0.0035 val 0.0041
+  dense_h256_z32 epoch 20 train 0.0034 val 0.0041
+  dense_h256_z32 epoch 21 train 0.0033 val 0.0039
+  dense_h256_z32 epoch 22 train 0.0033 val 0.0039
+  dense_h256_z32 epoch 23 train 0.0032 val 0.0038
+  dense_h256_z32 epoch 24 train 0.0032 val 0.0037
+  dense_h256_z32 epoch 25 train 0.0031 val 0.0036
+  dense_h256_z32 epoch 26 train 0.0031 val 0.0037
+  dense_h256_z32 epoch 27 train 0.0030 val 0.0036
+  dense_h256_z32 epoch 28 train 0.0030 val 0.0035
+  dense_h256_z32 epoch 29 train 0.0029 val 0.0035
+  dense_h256_z32 epoch 30 train 0.0029 val 0.0035
+  dense_h256_z32 epoch 31 train 0.0029 val 0.0034
+  dense_h256_z32 epoch 32 train 0.0028 val 0.0034
+  dense_h256_z32 epoch 33 train 0.0028 val 0.0034
+  dense_h256_z32 epoch 34 train 0.0028 val 0.0034
+  dense_h256_z32 epoch 35 train 0.0028 val 0.0034
+  dense_h256_z32 epoch 36 train 0.0028 val 0.0033
+  dense_h256_z32 epoch 37 train 0.0027 val 0.0034
+  dense_h256_z32 epoch 38 train 0.0027 val 0.0034
+  dense_h256_z32 epoch 39 train 0.0027 val 0.0033
+  dense_h256_z32 epoch 40 train 0.0027 val 0.0035
+  lstm_h64_z16 epoch  1 train 0.2900 val 0.0673
+  lstm_h64_z16 epoch  2 train 0.0530 val 0.0488
+  lstm_h64_z16 epoch  3 train 0.0436 val 0.0437
+  lstm_h64_z16 epoch  4 train 0.0388 val 0.0408
+  lstm_h64_z16 epoch  5 train 0.0347 val 0.0363
+  lstm_h64_z16 epoch  6 train 0.0321 val 0.0342
+  lstm_h64_z16 epoch  7 train 0.0300 val 0.0325
+  lstm_h64_z16 epoch  8 train 0.0283 val 0.0311
+  lstm_h64_z16 epoch  9 train 0.0271 val 0.0296
+  lstm_h64_z16 epoch 10 train 0.0262 val 0.0289
+  lstm_h64_z16 epoch 11 train 0.0252 val 0.0274
+  lstm_h64_z16 epoch 12 train 0.0242 val 0.0263
+  lstm_h64_z16 epoch 13 train 0.0234 val 0.0255
+  lstm_h64_z16 epoch 14 train 0.0224 val 0.0247
+  lstm_h64_z16 epoch 15 train 0.0215 val 0.0239
+  lstm_h64_z16 epoch 16 train 0.0206 val 0.0227
+  lstm_h64_z16 epoch 17 train 0.0197 val 0.0219
+  lstm_h64_z16 epoch 18 train 0.0190 val 0.0212
+  lstm_h64_z16 epoch 19 train 0.0184 val 0.0202
+  lstm_h64_z16 epoch 20 train 0.0179 val 0.0196
+  lstm_h64_z16 epoch 21 train 0.0174 val 0.0191
+  lstm_h64_z16 epoch 22 train 0.0170 val 0.0187
+  lstm_h64_z16 epoch 23 train 0.0167 val 0.0185
+  lstm_h64_z16 epoch 24 train 0.0164 val 0.0180
+  lstm_h64_z16 epoch 25 train 0.0161 val 0.0177
+  lstm_h64_z16 epoch 26 train 0.0158 val 0.0176
+  lstm_h64_z16 epoch 27 train 0.0155 val 0.0169
+  lstm_h64_z16 epoch 28 train 0.0153 val 0.0169
+  lstm_h64_z16 epoch 29 train 0.0150 val 0.0164
+  lstm_h64_z16 epoch 30 train 0.0147 val 0.0164
+  lstm_h64_z16 epoch 31 train 0.0145 val 0.0158
+  lstm_h64_z16 epoch 32 train 0.0142 val 0.0153
+  lstm_h64_z16 epoch 33 train 0.0139 val 0.0155
+  lstm_h64_z16 epoch 34 train 0.0136 val 0.0148
+  lstm_h64_z16 epoch 35 train 0.0134 val 0.0147
+  lstm_h64_z16 epoch 36 train 0.0132 val 0.0148
+  lstm_h64_z16 epoch 37 train 0.0131 val 0.0143
+  lstm_h64_z16 epoch 38 train 0.0128 val 0.0140
+  lstm_h64_z16 epoch 39 train 0.0126 val 0.0138
+  lstm_h64_z16 epoch 40 train 0.0125 val 0.0137
+  lstm_h128_z32 epoch  1 train 0.2145 val 0.0514
+  lstm_h128_z32 epoch  2 train 0.0445 val 0.0439
+  lstm_h128_z32 epoch  3 train 0.0383 val 0.0381
+  lstm_h128_z32 epoch  4 train 0.0338 val 0.0344
+  lstm_h128_z32 epoch  5 train 0.0300 val 0.0320
+  lstm_h128_z32 epoch  6 train 0.0276 val 0.0307
+  lstm_h128_z32 epoch  7 train 0.0260 val 0.0291
+  lstm_h128_z32 epoch  8 train 0.0244 val 0.0268
+  lstm_h128_z32 epoch  9 train 0.0230 val 0.0250
+  lstm_h128_z32 epoch 10 train 0.0220 val 0.0238
+  lstm_h128_z32 epoch 11 train 0.0206 val 0.0229
+  lstm_h128_z32 epoch 12 train 0.0198 val 0.0222
+  lstm_h128_z32 epoch 13 train 0.0192 val 0.0213
+  lstm_h128_z32 epoch 14 train 0.0184 val 0.0204
+  lstm_h128_z32 epoch 15 train 0.0177 val 0.0199
+  lstm_h128_z32 epoch 16 train 0.0171 val 0.0195
+  lstm_h128_z32 epoch 17 train 0.0163 val 0.0184
+  lstm_h128_z32 epoch 18 train 0.0157 val 0.0176
+  lstm_h128_z32 epoch 19 train 0.0151 val 0.0171
+  lstm_h128_z32 epoch 20 train 0.0145 val 0.0167
+  lstm_h128_z32 epoch 21 train 0.0142 val 0.0160
+  lstm_h128_z32 epoch 22 train 0.0138 val 0.0157
+  lstm_h128_z32 epoch 23 train 0.0134 val 0.0152
+  lstm_h128_z32 epoch 24 train 0.0130 val 0.0148
+  lstm_h128_z32 epoch 25 train 0.0128 val 0.0142
+  lstm_h128_z32 epoch 26 train 0.0123 val 0.0142
+  lstm_h128_z32 epoch 27 train 0.0121 val 0.0137
+  lstm_h128_z32 epoch 28 train 0.0118 val 0.0132
+  lstm_h128_z32 epoch 29 train 0.0116 val 0.0131
+  lstm_h128_z32 epoch 30 train 0.0113 val 0.0127
+  lstm_h128_z32 epoch 31 train 0.0110 val 0.0125
+  lstm_h128_z32 epoch 32 train 0.0109 val 0.0121
+  lstm_h128_z32 epoch 33 train 0.0106 val 0.0119
+  lstm_h128_z32 epoch 34 train 0.0103 val 0.0115
+  lstm_h128_z32 epoch 35 train 0.0100 val 0.0112
+  lstm_h128_z32 epoch 36 train 0.0098 val 0.0112
+  lstm_h128_z32 epoch 37 train 0.0095 val 0.0108
+  lstm_h128_z32 epoch 38 train 0.0093 val 0.0104
+  lstm_h128_z32 epoch 39 train 0.0092 val 0.0107
+  lstm_h128_z32 epoch 40 train 0.0090 val 0.0101
+         model  kind  hidden  latent  params  best_val_loss  epochs  best_epoch  train_seconds
+dense_h128_z16 dense     128      16   50628       0.007388      40          39           13.4
+dense_h256_z32 dense     256      32  109268       0.003280      40          39           14.1
+  lstm_h64_z16  lstm      64      16   40854       0.013687      40          40           28.2
+ lstm_h128_z32  lstm     128      32  157478       0.010080      40          40           86.0
+chosen on validation loss: ['dense_h256_z32', 'lstm_h128_z32']
+         model   kind  rate   n  detection_rate   far    f1  median_delay_s
+dense_h256_z32 simple     1 313           0.038 0.038 0.071           230.0
+dense_h256_z32 simple     2 313           0.038 0.038 0.071           230.0
+dense_h256_z32 simple     5 313           0.038 0.038 0.071           230.0
+dense_h256_z32 simple    10 313           0.038 0.038 0.071           230.0
+dense_h256_z32 simple    20 313           0.038 0.038 0.071           225.0
+dense_h256_z32 simple    50 313           0.230 0.038 0.363           515.0
+dense_h256_z32  smart     1 313           0.038 0.038 0.071           230.0
+dense_h256_z32  smart     2 313           0.038 0.038 0.071           230.0
+dense_h256_z32  smart     5 313           0.038 0.038 0.071           230.0
+dense_h256_z32  smart    10 313           0.038 0.038 0.071           230.0
+dense_h256_z32  smart    20 313           0.038 0.038 0.071           235.0
+dense_h256_z32  smart    50 313           0.042 0.038 0.077            60.0
+ lstm_h128_z32 simple     1 313           0.042 0.042 0.077           290.0
+ lstm_h128_z32 simple     2 313           0.042 0.042 0.077           290.0
+ lstm_h128_z32 simple     5 313           0.042 0.042 0.077           290.0
+ lstm_h128_z32 simple    10 313           0.042 0.042 0.077           300.0
+ lstm_h128_z32 simple    20 313           0.042 0.042 0.077           300.0
+ lstm_h128_z32 simple    50 313           0.045 0.042 0.082           320.0
+ lstm_h128_z32  smart     1 313           0.038 0.042 0.071           340.0
+ lstm_h128_z32  smart     2 313           0.038 0.042 0.071           340.0
+ lstm_h128_z32  smart     5 313           0.038 0.042 0.071           335.0
+ lstm_h128_z32  smart    10 313           0.038 0.042 0.071           335.0
+ lstm_h128_z32  smart    20 313           0.038 0.042 0.071           340.0
+ lstm_h128_z32  smart    50 313           0.038 0.042 0.071           345.0
