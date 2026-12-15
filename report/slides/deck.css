@@ -1,0 +1,217 @@
+/* Deck design: aeronautical chart + airport signage.
+   Fonts (OFL): Barlow Condensed (titles), Barlow (text), IBM Plex Mono
+   (labels, numbers); Inter only as fallback for arrows. */
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Barlow"; src: url("fonts/Barlow-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex Mono"; src: url("fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; }
+body { font-family: "Barlow", "Inter", sans-serif; -webkit-print-color-adjust: exact;
+       print-color-adjust: exact; }
+
+:root {
+  --sky: #eef3f8; --grid: rgba(16, 42, 76, 0.055);
+  --ink: #10233f; --body: #3a4c64; --muted: #6b7c92; --line: #d3dde8; --row: #e5ebf2;
+  --blue: #1d64d8; --red: #e1443a; --sign: #ffc72c; --signink: #141414;
+  --night: #0a1730; --night-card: #10244a; --night-edge: #23406b;
+  --night-text: #eaf1f9; --night-body: #b9c8db; --night-muted: #8197b5;
+}
+
+/* ---------- slide frame ---------- */
+.slide { position: relative; width: 1280px; height: 720px; overflow: hidden;
+         page-break-after: always; break-after: page; }
+.slide:last-child { page-break-after: auto; break-after: auto; }
+.light { background-color: var(--sky); color: var(--ink);
+         background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                           linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+         background-size: 48px 48px; background-position: -1px -1px; }
+.dark  { background-color: var(--night); color: var(--night-text);
+         background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+         background-size: 48px 48px; background-position: -1px -1px; }
+.slide::before { content: ""; position: absolute; top: 22px; right: 56px; width: 340px; height: 90px;
+                 background: url("img/route-light.svg") no-repeat; }
+.dark::before { background-image: url("img/route-dark.svg"); }
+.slide.nomotif::before { display: none; }
+
+/* Airport sign: location (black, yellow text) + direction (yellow, black text) */
+.sign { position: absolute; top: 40px; left: 72px; display: flex; height: 30px;
+        font: 600 13px/30px "Plex Mono", monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.sign .loc { background: var(--signink); color: var(--sign); padding: 0 11px;
+             border: 2px solid var(--sign); line-height: 26px; border-radius: 3px 0 0 3px; }
+.sign .dir { background: var(--sign); color: var(--signink); padding: 0 13px 0 12px; border-radius: 0 3px 3px 0; }
+.sign .dir::after { content: "  \2192"; font-family: "Inter"; font-weight: 700; }
+.chip { display: inline-block; background: var(--sign); color: var(--signink); border-radius: 3px;
+        font: 600 11.5px/22px "Plex Mono", monospace; letter-spacing: 0.06em; padding: 0 9px;
+        text-transform: uppercase; }
+.chip.blk { background: var(--signink); color: var(--sign); }
+
+h1 { position: absolute; top: 86px; left: 72px; right: 72px; font-family: "Barlow Condensed";
+     font-weight: 700; font-size: 54px; line-height: 1.04; letter-spacing: 0; }
+.note { position: absolute; left: 72px; right: 72px; top: 628px; font-size: 16.5px; color: var(--muted); }
+.dark .note { color: var(--night-muted); }
+.bar { position: absolute; left: 72px; right: 72px; bottom: 22px; height: 24px; display: flex;
+       justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--line);
+       font: 500 11.5px/1 "Plex Mono", monospace; letter-spacing: 0.08em; color: var(--muted); }
+.dark .bar { border-color: var(--night-edge); color: var(--night-muted); }
+.bar .pg { display: flex; align-items: center; gap: 8px; }
+.bar svg { width: 13px; height: 13px; transform: rotate(90deg); fill: currentColor; }
+code { font-family: "Plex Mono", monospace; font-size: 0.9em; background: var(--ink); color: var(--sign);
+       border-radius: 3px; padding: 1px 7px; }
+
+/* ---------- building blocks ---------- */
+.abs { position: absolute; }
+.card { position: absolute; background: #fff; border: 1px solid var(--line); border-radius: 5px;
+        box-shadow: 0 1px 0 rgba(16,35,63,0.04), 0 10px 26px -18px rgba(16,35,63,0.35); }
+.figure { display: flex; align-items: center; justify-content: center; padding: 9px; }
+.figure img { display: block; max-width: 100%; max-height: 100%; }
+.text { position: absolute; font-size: 18px; line-height: 1.42; color: var(--body); }
+.text.small { font-size: 16.5px; color: var(--muted); }
+.text b { color: var(--ink); font-weight: 600; }
+
+/* ATC flight strips */
+.strips { position: absolute; list-style: none; }
+.strips li { position: relative; display: flex; align-items: center; gap: 14px; background: #fff;
+             border: 1px solid var(--line); border-left: 7px solid var(--blue); border-radius: 3px;
+             margin-bottom: 9px; padding: 0 16px 0 12px; color: var(--ink); font-size: 17.5px;
+             line-height: 1.32; }
+.strips li .i { flex: none; font: 600 13px "Plex Mono", monospace; color: var(--muted); width: 22px; }
+.strips li.hl { background: var(--ink); border-color: var(--ink); border-left-color: var(--sign);
+                color: #fff; font-weight: 600; }
+.strips li.hl .i { color: var(--sign); }
+.strips.tall li { padding-top: 12px; padding-bottom: 12px; align-items: flex-start; }
+.strips.tall li .i { padding-top: 2px; }
+
+/* Tables: dark header like a data plate */
+table.tbl { position: absolute; border-collapse: separate; border-spacing: 0; background: #fff;
+            border: 1px solid var(--line); border-radius: 5px; overflow: hidden; font-size: 17px; }
+.tbl th { background: var(--ink); color: var(--sign); text-align: left; height: 40px; padding: 0 18px;
+          font: 600 12.5px "Plex Mono", monospace; letter-spacing: 0.07em; text-transform: uppercase; }
+.tbl td { height: 42px; padding: 0 18px; color: var(--body); border-top: 1px solid var(--row); }
+.tbl td:first-child { color: var(--ink); font-weight: 600; }
+.tbl td.num { font-family: "Plex Mono", monospace; font-size: 15.5px; }
+.tbl td.hot { color: var(--red); font-weight: 600; }
+
+/* Navy panel */
+.panel { position: absolute; background: var(--ink); color: #fff; border-radius: 5px; padding: 18px 22px; }
+.panel .chip { margin-bottom: 10px; }
+.panel p { font-size: 17px; line-height: 1.42; color: #d6e0ec; }
+.panel p b { color: #fff; }
+
+/* Readouts (results) */
+.readouts { position: absolute; }
+.readout { border-left: 3px solid var(--ink); padding: 2px 0 0 16px; height: 104px; margin-bottom: 8px; }
+.readout .k { font: 600 11.5px "Plex Mono", monospace; letter-spacing: 0.08em; color: var(--muted);
+              text-transform: uppercase; }
+.readout .v { font-family: "Barlow Condensed"; font-weight: 700; font-size: 44px; line-height: 1.02;
+              color: var(--blue); }
+.readout .v.red { color: var(--red); }
+.readout .d { font-size: 15.5px; line-height: 1.35; color: var(--body); }
+.readout.red { border-left-color: var(--red); }
+
+.quote { position: absolute; background: #fff; border: 1px solid var(--line); border-left: 7px solid var(--red);
+         border-radius: 3px; padding: 11px 16px; font-size: 17px; line-height: 1.4; color: var(--body); }
+.quote b { color: var(--ink); }
+h2 { position: absolute; font-family: "Barlow Condensed"; font-weight: 700; font-size: 26px; color: var(--ink); }
+
+/* ---------- slide 1: boarding pass ---------- */
+.pass { position: absolute; left: 72px; top: 112px; width: 1136px; height: 462px; display: flex;
+        border-radius: 16px; background: #f8fafc; color: var(--ink);
+        box-shadow: 0 30px 60px -30px rgba(0,0,0,0.65); }
+.pass .main { position: relative; flex: 1; padding: 0 40px; }
+.pass .stub { position: relative; width: 240px; padding: 0 28px; border-left: 2px dashed #b8c4d3; }
+.pass .stub::before, .pass .stub::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px;
+        border-radius: 50%; background: var(--night); }
+.pass .stub::before { top: -14px; } .pass .stub::after { bottom: -14px; }
+.pass .head { height: 54px; display: flex; align-items: center; justify-content: space-between;
+              border-bottom: 1px solid #dfe6ee; font: 600 13px "Plex Mono", monospace; letter-spacing: 0.08em;
+              color: var(--muted); text-transform: uppercase; }
+.pass .head .chip { font-size: 12px; }
+.pass h1 { position: static; margin-top: 26px; font-size: 66px; color: var(--ink); }
+.pass .q { margin-top: 12px; font-size: 22.5px; line-height: 1.35; color: var(--body); max-width: 760px; }
+.crew { margin-top: 26px; width: 100%; border-collapse: collapse; font-size: 16.5px; }
+.crew th { text-align: left; font: 600 11.5px "Plex Mono", monospace; letter-spacing: 0.08em; color: var(--muted);
+           text-transform: uppercase; padding: 0 0 8px; border-bottom: 1px solid #dfe6ee; }
+.crew td { padding: 11px 16px 11px 0; vertical-align: top; color: var(--body); border-bottom: 1px solid #e8edf3; }
+.crew td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.crew td.num { font-family: "Plex Mono", monospace; font-size: 15.5px; white-space: nowrap; }
+.route-box { margin-top: 26px; }
+.apt { font-family: "Barlow Condensed"; font-weight: 700; font-size: 46px; line-height: 1; color: var(--ink); }
+.apt-sub { font: 500 12px "Plex Mono", monospace; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+.fly { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: var(--red); }
+.fly i { flex: 1; border-top: 2px dotted #9fb0c4; }
+.fly svg { width: 26px; height: 26px; fill: var(--red); transform: rotate(180deg); }
+.barcode { position: absolute; left: 28px; right: 28px; bottom: 26px; height: 52px;
+           background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 7px,
+                       transparent 7px 9px, var(--ink) 9px 10px, transparent 10px 13px); opacity: 0.85; }
+
+/* ---------- slide 3: departures board ---------- */
+.board { position: absolute; left: 72px; right: 72px; top: 222px; background: #0c1628; border-radius: 6px;
+         padding: 6px 0; box-shadow: 0 20px 40px -24px rgba(10,23,48,0.8); }
+.board table { width: 100%; border-collapse: collapse; }
+.board th { text-align: left; font: 600 12.5px "Plex Mono", monospace; letter-spacing: 0.08em; color: var(--sign);
+            text-transform: uppercase; padding: 10px 22px 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.board td { padding: 9px 22px; font-size: 16.5px; line-height: 1.3; color: #dbe5f1; vertical-align: top;
+            border-bottom: 1px solid rgba(255,255,255,0.07); }
+.board td.who { color: #fff; font-weight: 600; white-space: nowrap; }
+.board td.how { color: #a9bad0; }
+.board tr.us td { background: rgba(255,199,44,0.13); color: var(--sign); font-weight: 600; border-bottom: none; }
+.board tr.us td:first-child { box-shadow: inset 5px 0 0 var(--sign); }
+.board .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84;
+              margin-right: 10px; vertical-align: 2px; }
+.board tr.us .dot { background: var(--sign); }
+
+/* ---------- slide 4 and 10: night tiles ---------- */
+.tile { position: absolute; background: var(--night-card); border: 1px solid var(--night-edge); border-radius: 6px;
+        overflow: hidden; }
+.tile .ico { width: 40px; height: 40px; stroke: var(--sign); fill: none; stroke-width: 2;
+             stroke-linecap: round; stroke-linejoin: round; }
+.tile .big { font-family: "Barlow Condensed"; font-weight: 700; font-size: 60px; line-height: 1; color: var(--sign); }
+.tile .sub { font-weight: 700; font-size: 21px; color: #fff; margin: 10px 0 8px; }
+.tile p { font-size: 17.5px; line-height: 1.42; color: var(--night-body); }
+.tile p b { color: #fff; font-weight: 600; }
+
+/* ---------- slide 9 ---------- */
+.badge { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 3px;
+         background: var(--sign); color: var(--signink); border: 2px solid var(--signink);
+         font: 600 14px/24px "Plex Mono", monospace; text-align: center;
+         box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+.strips .n { flex: none; width: 26px; height: 26px; border-radius: 3px; background: var(--sign);
+             color: var(--signink); font: 600 13px/26px "Plex Mono", monospace; text-align: center; }
+.strips .t b { display: block; font-size: 16.5px; color: var(--ink); }
+.strips .t span { font-size: 14.5px; color: var(--body); line-height: 1.3; }
+
+/* ---------- slide 10 ---------- */
+.scen img { display: block; width: 100%; height: 128px; object-fit: cover; object-position: top left;
+            border-bottom: 1px solid var(--night-edge); }
+.scen .txt { padding: 12px 16px 0; }
+.scen .big { font-size: 40px; }
+.scen .sub { display: flex; align-items: center; gap: 8px; font-size: 18px; margin: 8px 0 6px; }
+.scen p { font-size: 15px; line-height: 1.4; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 8px currentColor; }
+.wide { position: absolute; border-radius: 6px; padding: 13px 18px; font-size: 16.5px; line-height: 1.4; }
+.wide .chip { margin-bottom: 6px; }
+.wide.navy { background: var(--night-card); border: 1px solid var(--night-edge); color: var(--night-body); }
+.wide.navy b { color: #fff; }
+.wide.paper { background: var(--sky); color: var(--ink); }
+.wide.paper b { color: var(--red); }
+.thanks { position: absolute; right: 72px; top: 622px; font-family: "Barlow Condensed"; font-weight: 700;
+          font-size: 30px; color: var(--sign); display: flex; align-items: center; gap: 12px; }
+.thanks svg { width: 24px; height: 24px; fill: var(--sign); transform: rotate(90deg); }
+
+/* ---------- per-slide size variants ---------- */
+.board-tall td { padding-top: 13px; padding-bottom: 13px; font-size: 17px; }
+.tbl.tight td { height: 36px; }
+.tbl.roomy td { height: 52px; font-size: 18px; }
+.strips.demo li { padding-top: 8px; padding-bottom: 8px; margin-bottom: 8px; }
+.strips.demo .t span { font-size: 14.5px; }
+.strips.demo li { line-height: 1.2; }
+.strips.demo .t span { display: block; line-height: 1.3; margin-top: 2px; }

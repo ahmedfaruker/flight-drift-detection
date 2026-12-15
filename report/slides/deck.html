@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sahte Uçuş Rotası Tespiti</title>
+<!--
+  The whole 10-slide deck, redesigned (aeronautical chart + airport signs).
+  Text and numbers are the same as in the earlier deck and the fixed
+  slides 5, 7, 8. Figures in img/ are copies of results/ PNGs.
+  Build: python report/slides/build.py
+-->
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- Material Icons "flight", Apache 2.0 -->
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></symbol>
+</svg>
+
+<!-- ===================== 1 · Title (boarding pass) ===================== -->
+<section class="slide dark nomotif">
+  <div class="pass">
+    <div class="main">
+      <div class="head"><span>Derin Öğrenme · Dönem Projesi</span></div>
+      <h1 style="font-size: 76px; margin-top: 34px;">Sahte Uçuş Rotası Tespiti</h1>
+      <div class="q" style="font-size: 24px; margin-top: 16px;">Bir LSTM autoencoder ne kadar yavaş bir konum kaymasını yakalayabilir ve kaç saniyede alarm verir?</div>
+      <table class="crew" style="margin-top: 40px;">
+        <tr><th>Ad Soyad</th><th>Öğrenci no</th><th>Görevler</th></tr>
+        <tr><td>Ahmed Faruk Er</td><td class="num">23120205041</td><td>Veri ve ön işleme, saldırı üretimi, fizik yöntemi, model eğitimi, hata analizi</td></tr>
+        <tr><td>Ahmet Emin Çakır</td><td class="num">23120205007</td><td>Literatür, Marmara kaydı, canlı demo, rapor ve sunum</td></tr>
+      </table>
+    </div>
+    <div class="stub">
+      <div class="head"><span class="chip blk">Aşama 1</span></div>
+      <div class="route-box">
+        <div class="apt">ESSA</div>
+        <div class="apt-sub">Stockholm · Arlanda</div>
+        <div class="fly"><i></i><svg viewBox="0 0 24 24" style="transform: rotate(180deg)"><use href="#plane"/></svg><i></i></div>
+        <div class="apt">MARMARA</div>
+        <div class="apt-sub">İstanbul · IST · SAW</div>
+      </div>
+      <div class="barcode"></div>
+    </div>
+  </div>
+  <div class="note" style="top: 618px;">Bütün sonuçlar aşama 1: beş günlük ESSA verisi ve bir günlük Marmara kaydı</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>01 / 10</span></div>
+</section>
+
+<!-- ===================== 2 · Problem ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">1</span><span class="dir">Problem tanımı</span></div>
+  <h1>Yavaş kayan sahte rota</h1>
+
+  <ul class="strips tall" style="left: 72px; top: 186px; width: 520px;">
+    <li style="border-left-color: var(--muted);"><span class="i">01</span><span>Uçaklar konumlarını ADS-B ile şifresiz yayınlıyor. Ucuz bir radyoyla sahte mesaj göndermek mümkün.</span></li>
+    <li style="border-left-color: var(--muted);"><span class="i">02</span><span>Konum bir anda kilometrelerce sıçrarsa basit bir fizik kontrolü bile bunu yakalar.</span></li>
+    <li style="border-left-color: var(--red);"><span class="i">03</span><span>Saniyede 2 metrelik kayma tek adımda görünmüyor. 15 dakika sonunda uçak 1,8 km ötede görünüyor.</span></li>
+  </ul>
+  <div class="panel" style="left: 72px; top: 474px; width: 520px;">
+    <span class="chip">Araştırma sorusu</span>
+    <p style="font-size: 20px; color: #fff; font-weight: 600;">Bir LSTM autoencoder en yavaş hangi kaymayı yakalar ve kaç saniyede alarm verir?</p>
+  </div>
+
+  <div class="card figure" style="left: 628px; top: 186px; width: 580px; height: 274px;">
+    <img src="img/attack_example.png" alt="Aynı uçuşa uygulanan basit ve akıllı kayma">
+  </div>
+  <div class="text small" style="left: 628px; top: 474px; width: 580px;">Aynı uçuşa uygulanan basit ve akıllı kayma (5, 20 ve 50 m/s). Basit saldırıda sadece konum kayıyor, akıllı saldırıda hız ve yön de buna uyduruluyor.</div>
+
+  <div class="note">Hedeflenen çıktı: her nokta için bir anomali skoru. Skor eşiği geçince alarm.</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>02 / 10</span></div>
+</section>
+
+<!-- ===================== 3 · Related work (departures board) ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">2</span><span class="dir">Yapılan çalışmalar</span></div>
+  <h1>Literatürde ne var?</h1>
+  <div class="text" style="left: 72px; top: 160px; width: 1136px;">Klasik yöntemler dead reckoning ve Kalman filtresi kullanıyor: eğitim istemiyor, dönüşlerde hatası büyüyor. Derin öğrenme tarafı:</div>
+
+  <div class="board board-tall" style="top: 210px;">
+    <table>
+      <tr><th style="width: 270px;">Çalışma</th><th style="width: 420px;">Yöntem</th><th>Bizim açımızdan eksik kalan</th></tr>
+      <tr><td class="who"><span class="dot"></span>Habler ve Shabtai, 2018</td><td class="how">LSTM encoder-decoder, normal mesaj dizileriyle eğitim</td><td>Saldırı hızına göre bir yakalama sınırı vermiyor</td></tr>
+      <tr><td class="who"><span class="dot"></span>Akerman ve ark., 2019</td><td class="how">Bölge trafiği görüntüye çevriliyor, ConvLSTM</td><td>Tek uçağın yavaş kayması çözünürlüğün altında kalabilir</td></tr>
+      <tr><td class="who"><span class="dot"></span>Fried ve Last, 2021</td><td class="how">Fark alma ve dense autoencoder</td><td>Tek adımı görüyor, yavaş birikimi kaçırabilir</td></tr>
+      <tr><td class="who"><span class="dot"></span>Chevrot ve ark., 2021</td><td class="how">LSTM autoencoder, her uçuş fazı için ayrı decoder</td><td>Uçuş fazı bilgisine ihtiyaç duyuyor</td></tr>
+      <tr><td class="who"><span class="dot"></span>Ngamboé ve ark., 2025</td><td class="how">xLSTM ve transformer, OpenSky verisi, F1 0,989</td><td>Kademeli saldırı tek sabit hızda, konum kaydırılmıyor</td></tr>
+      <tr class="us"><td><span class="dot"></span>Bu çalışma</td><td>LSTM autoencoder, birikimli dead reckoning residual</td><td>1-50 m/s tarama, alarm gecikmesi, başka bölgede test</td></tr>
+    </table>
+  </div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>03 / 10</span></div>
+</section>
+
+<!-- ===================== 4 · Contribution (night) ===================== -->
+<section class="slide dark">
+  <div class="sign"><span class="loc">2</span><span class="dir">Bizim katkımız</span></div>
+  <h1 style="right: 440px; color: #fff;">“Sahte mi?” yerine: ne kadar yavaş olursa kaçar, kaç saniyede yakalanır?</h1>
+
+  <div class="tile" style="left: 72px; top: 262px; width: 360px; height: 320px; padding: 28px 28px;">
+    <svg class="ico" viewBox="0 0 40 40"><path d="M5 31 A16 16 0 0 1 35 31"/><path d="M20 31 L29 17"/><circle cx="20" cy="31" r="2.5"/></svg>
+    <div class="big" style="margin-top: 16px;">6 hız</div>
+    <div class="sub">Kayma hızını tarıyoruz</div>
+    <p>1, 2, 5, 10, 20 ve 50 m/s. Yakalamanın hangi hızda bozulduğunu ölçüyoruz.</p>
+  </div>
+  <div class="tile" style="left: 460px; top: 262px; width: 360px; height: 320px; padding: 28px 28px;">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14"/><path d="M20 22 V13"/><path d="M20 22 L26 26"/><path d="M16 4 H24"/></svg>
+    <div class="big" style="margin-top: 16px;">Saniye</div>
+    <div class="sub">Alarm gecikmesini ölçüyoruz</div>
+    <p>Her hız için ilk sahte konumdan alarma kadar geçen süre.</p>
+  </div>
+  <div class="tile" style="left: 848px; top: 262px; width: 360px; height: 320px; padding: 28px 28px;">
+    <svg class="ico" viewBox="0 0 40 40"><circle cx="8" cy="30" r="4"/><circle cx="32" cy="10" r="4"/><path d="M11 27 C 18 26 20 14 29 12" stroke-dasharray="3 4"/></svg>
+    <div class="big" style="margin-top: 16px;">2 bölge</div>
+    <div class="sub">Başka bölgede deniyoruz</div>
+    <p>Stockholm'de eğitilen model, yeniden eğitilmeden Marmara'da.</p>
+  </div>
+
+  <div class="note" style="top: 608px;">En yakın çalışma (Ngamboé ve ark., 2025) kademeli saldırıyı tek bir hızda deniyor. Literatür taramamız sınırlı, “ilk” iddiasında bulunmuyoruz.</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>04 / 10</span></div>
+</section>
+
+<!-- ===================== 5 · Data and preprocessing ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">3</span><span class="dir">Veri ve ön işleme</span></div>
+  <h1>İki bölge, tek temizleme hattı</h1>
+
+  <div class="card" style="left: 72px; top: 186px; width: 340px; height: 124px; padding: 13px 18px;">
+    <span class="chip blk">ESSA (Stockholm)</span>
+    <div style="margin-top: 8px; font-size: 16px; line-height: 1.36; color: var(--body);">Zenodo, OpenSky durum vektörleri, Eylül 2021. Saniyede bir satır, günde yaklaşık 2 milyon satır.</div>
+  </div>
+  <div class="card" style="left: 428px; top: 186px; width: 340px; height: 124px; padding: 13px 18px;">
+    <span class="chip blk">Marmara (bizim kaydımız)</span>
+    <div style="margin-top: 8px; font-size: 16px; line-height: 1.36; color: var(--body);">OpenSky API'den canlı kayıt, 15 Aralık 2026, 5,7 saat, 113.561 satır.</div>
+  </div>
+
+  <ul class="strips" style="left: 72px; top: 324px; width: 696px;">
+    <li style="height: 40px; margin-bottom: 8px;"><span class="i">01</span>Ham veri: 1 Eylül'de 2,05 milyon satır, 310 uçuş, birimler SI'ya</li>
+    <li style="height: 40px; margin-bottom: 8px;"><span class="i">02</span>Yerdeki, eksik ve fiziksel olarak imkânsız satırları at</li>
+    <li style="height: 40px; margin-bottom: 8px;"><span class="i">03</span>Önceki konumu tekrarlayan satırları at (%18)</li>
+    <li style="height: 40px; margin-bottom: 8px;"><span class="i">04</span>10 saniyede bir nokta bırak, Marmara ile aynı zaman çözünürlüğü</li>
+    <li style="height: 40px; margin-bottom: 8px;"><span class="i">05</span>Tek noktalık irtifa ve konum hatalarını at</li>
+    <li class="hl" style="height: 40px; margin-bottom: 0;"><span class="i">06</span>10 s ızgara, 5 dakikadan kısa parçaları at: 397 parça, 467 saat</li>
+  </ul>
+
+  <div class="card figure" style="left: 800px; top: 186px; width: 408px; height: 172px;">
+    <img src="img/tracks.png" alt="1 Eylül 2021, temizlenmiş uçuş parçaları">
+  </div>
+  <table class="tbl tight" style="left: 800px; top: 368px; width: 408px;">
+    <tr><th>Bölüm</th><th>Gün</th><th>Saat</th></tr>
+    <tr><td>Eğitim</td><td>1-3 Eylül</td><td class="num">1.420</td></tr>
+    <tr><td>Doğrulama</td><td>6 Eylül</td><td class="num">466</td></tr>
+    <tr><td>Test</td><td>7 Eylül</td><td class="num">405</td></tr>
+  </table>
+  <div class="text small" style="left: 800px; top: 522px; width: 408px; font-size: 15.5px;">Gün bazında bölündü: uçuşlar karışmıyor.</div>
+  <div class="panel" style="left: 800px; top: 550px; width: 408px; padding: 12px 18px;">
+    <p style="font-size: 15.5px; line-height: 1.38;"><span class="chip" style="margin: 0 8px 0 0; font-size: 10.5px; line-height: 19px;">Sınıf dağılımı</span>Eğitim sadece normal uçuşla. Test: <b>313 temiz</b> vaka ve her saldırı türü ve hızda <b>313 saldırılı</b> vaka, dengeli.</p>
+  </div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>05 / 10</span></div>
+</section>
+
+<!-- ===================== 6 · Our solution ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">3</span><span class="dir">Kendi çözümümüz</span></div>
+  <h1>Birikimli residual + LSTM autoencoder</h1>
+
+  <ul class="strips" style="left: 72px; top: 186px; width: 640px;">
+    <li style="height: 44px;"><span class="i">01</span>Konum ve raporlanan hız, 10 saniyede bir</li>
+    <li style="height: 44px;"><span class="i">02</span>Dead reckoning residual: r = Δp − v̄ × 10 s</li>
+    <li style="height: 44px;"><span class="i">03</span>5 dakikalık pencerede birikimli toplam, uçuş yönünde ve yana doğru</li>
+    <li class="hl" style="height: 44px;"><span class="i">04</span>LSTM encoder (64) → latent (8) → LSTM decoder (64)</li>
+    <li style="height: 44px;"><span class="i">05</span>Yeniden kurma hatası (MSE) = anomali skoru</li>
+    <li style="height: 44px;"><span class="i">06</span>Eşik doğrulama gününde, %5 yanlış alarma göre → alarm</li>
+  </ul>
+  <div class="text small" style="left: 72px; top: 520px; width: 640px;">Sadece normal uçuşlarla eğitildi. Ham enlem ve boylam kullanılmıyor, böylece model başka bölgeye taşınabiliyor.</div>
+
+  <table class="tbl" style="left: 748px; top: 186px; width: 460px;">
+    <tr><th style="width: 200px;">Hiperparametre</th><th>Değer</th></tr>
+    <tr><td>Kayıp / optimizer</td><td>MSE / Adam, lr 0,001</td></tr>
+    <tr><td>Batch / epoch</td><td class="num">256 / 12</td></tr>
+    <tr><td>Parametre sayısı</td><td class="num">37.002</td></tr>
+    <tr><td>Seçim</td><td>4 ayar, doğrulama gününde</td></tr>
+  </table>
+  <div class="card figure" style="left: 748px; top: 404px; width: 460px; height: 208px;">
+    <img src="img/loss.png" alt="Kayıp eğrileri, cumres girdisi, aşama 1">
+  </div>
+
+  <div class="quote" style="left: 72px; top: 576px; width: 640px; padding: 8px 14px; font-size: 16px;"><b>Neden LSTM:</b> aynı girdiyle 2 m/s'de LSTM %99,7, dense autoencoder %9,6 yakaladı. Zaman sırası önemli.</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>06 / 10</span></div>
+</section>
+
+<!-- ===================== 7 · Results ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">4</span><span class="dir">Elde edilen sonuçlar</span></div>
+  <h1>Sınır 2 m/s, alarm 280 saniyede</h1>
+
+  <div class="card figure" style="left: 72px; top: 186px; width: 756px; height: 360px;">
+    <img src="img/detection.png" alt="Kayma hızına göre yakalama oranı, altı dedektör">
+  </div>
+  <div class="text" style="left: 72px; top: 558px; width: 756px; font-size: 16.5px; color: var(--ink);">Fizik yöntemi (5 dk toplamı) aynı sınıra ulaşıyor: 2 m/s'de %99,4, 270 s, F1 0,990, yanlış alarm %1,3. LSTM onu geçmiyor.</div>
+
+  <div class="readouts" style="left: 864px; top: 186px; width: 344px;">
+    <div class="readout"><div class="v">2 m/s</div>
+      <div class="d">Güvenilir yakalanan en yavaş kayma: uçuşların %99,7'si, yanlış alarm %3,2</div></div>
+    <div class="readout"><div class="v">F1 0,983</div>
+      <div class="d">2 m/s'de, saldırılı ve temiz vakalar üzerinden. 1&nbsp;m/s'de 0,185</div></div>
+    <div class="readout"><div class="v">280 s</div>
+      <div class="d">Medyan alarm gecikmesi. 5&nbsp;m/s'de 140&nbsp;s, 10&nbsp;m/s'de 50&nbsp;s</div></div>
+    <div class="readout red"><div class="v red">Akıllı</div>
+      <div class="d">Hiçbir dedektör 50&nbsp;m/s'de bile yakalayamıyor</div></div>
+  </div>
+
+  <div class="note">Aşama 1, test günü 7 Eylül 2021, 313 uçuş. Eşikler doğrulama gününden.</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>07 / 10</span></div>
+</section>
+
+<!-- ===================== 8 · Error analysis ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">4</span><span class="dir">Hata analizi</span></div>
+  <h1>Nerede kör kalıyor, neden?</h1>
+
+  <div class="card figure" style="left: 72px; top: 186px; width: 640px; height: 236px;">
+    <img src="img/histogram.png" alt="Vaka başına en yüksek skor: 1 m/s temiz uçuşlarla üst üste biniyor">
+  </div>
+  <div class="quote" style="left: 72px; top: 436px; width: 640px;"><b>1 m/s neden kaçıyor:</b> 5 dakikada yaklaşık 300 m birikim. Temiz uçuşlar da 190 m'ye ulaşabiliyor, sinyal gürültüye karışıyor.</div>
+  <div class="quote" style="left: 72px; top: 520px; width: 640px;"><b>Yanlış alarmlar:</b> LSTM'in 313 temiz uçuştaki 10 alarmının 7'si dönüşte, çoğu Arlanda'ya alçalırken.</div>
+
+  <h2 style="left: 752px; top: 180px;">Marmara: yeniden eğitim yok</h2>
+  <table class="tbl roomy" style="left: 752px; top: 228px; width: 456px;">
+    <tr><th>Yanlış alarm</th><th>ESSA</th><th>Marmara</th></tr>
+    <tr><td>Fizik, 5 dk toplamı</td><td class="num">%1,3</td><td class="num hot">%19,5</td></tr>
+    <tr><td>LSTM autoencoder</td><td class="num">%3,2</td><td class="num hot">%38,1</td></tr>
+    <tr><td>Dönen adımlar</td><td class="num">%4,4</td><td class="num hot">%14,0</td></tr>
+  </table>
+  <div class="text" style="left: 752px; top: 444px; width: 456px; font-size: 18px; color: var(--ink);">Marmara trafiği üç kat daha sık dönüyor. Eşik o bölgeye göre ayarlanmadan model başka bölgeye taşınamıyor. Eşiği yeniden ayarlamayı denemedik.</div>
+
+  <div class="note">Dürüst sonuç: LSTM fizik yöntemini geçmiyor, akıllı saldırı yakalanmıyor, sonuçlar tek test gününe ait.</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>08 / 10</span></div>
+</section>
+
+<!-- ===================== 9 · Demo ===================== -->
+<section class="slide light">
+  <div class="sign"><span class="loc">5</span><span class="dir">Demo / Uygulama</span></div>
+  <h1>Canlı demo: kaymayı izle, alarmı gör</h1>
+
+  <div class="card" style="left: 72px; top: 186px; width: 680px; height: 383px; padding: 0; overflow: visible;">
+    <img src="img/main.png" alt="Demo ekranı: 2 m/s basit kayma, LSTM 270 saniyede alarm veriyor"
+         style="display: block; width: 100%; height: 100%; border-radius: 5px;">
+    <!-- badge positions: % of the screenshot -->
+    <span class="badge" style="left: 52%;  top: 5%;">1</span>
+    <span class="badge" style="left: 38%;  top: 17%;">2</span>
+    <span class="badge" style="left: 65%;  top: 17%;">3</span>
+    <span class="badge" style="left: 69.5%; top: 48%;">4</span>
+    <span class="badge" style="left: 2.5%; top: 73%;">5</span>
+  </div>
+
+  <ul class="strips demo" style="left: 780px; top: 186px; width: 428px;">
+    <li><span class="n">1</span><span class="t"><b>Durum bandı</b><span>Gri normal, turuncu saldırı sürüyor, kırmızı alarm</span></span></li>
+    <li><span class="n">2</span><span class="t"><b>Harita</b><span>Kesikli gerçek iz, mavi yerdekilerin gördüğü iz</span></span></li>
+    <li><span class="n">3</span><span class="t"><b>Yakın plan</b><span>Gerçek ve yayınlanan konum arası, metre olarak</span></span></li>
+    <li><span class="n">4</span><span class="t"><b>Sonuç kartları</b><span>Bu uçuşun alarmı ve 313 test uçuşunun tamamı</span></span></li>
+    <li><span class="n">5</span><span class="t"><b>Skor ÷ eşik</b><span>Log ölçek: kırmızı çizginin üstü alarm</span></span></li>
+  </ul>
+  <div class="panel" style="left: 780px; top: 518px; width: 428px; padding: 12px 18px;">
+    <p style="font-size: 14.5px; line-height: 1.36;"><b style="color: var(--sign);">Butonlar:</b> kayma hızı 0-50 m/s, basit veya akıllı saldırı, Stockholm veya İstanbul. Her tıklamada uçuş baştan oynar.</p>
+  </div>
+
+  <div class="note" style="top: 632px; font-size: 15.5px;">Gerçek test uçuşları, eğitilmiş LSTM her tıklamada canlı çalışıyor, eşikler doğrulama gününden. İnternet gerekmiyor: <code>python demo/demo.py</code></div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>09 / 10</span></div>
+</section>
+
+<!-- ===================== 10 · Demo scenarios (night) ===================== -->
+<section class="slide dark">
+  <div class="sign"><span class="loc">5</span><span class="dir">Demo senaryoları</span></div>
+  <h1 style="color: #fff;">Dört tıklama, tek cevap: sınır 2 m/s</h1>
+
+  <div class="tile scen" style="left: 72px; top: 180px; width: 266px; height: 316px;">
+    <img src="img/t1.png" alt="Saldırı yok, alarm yok">
+    <div class="txt"><div class="big">0 m/s</div>
+      <div class="sub"><span class="lamp" style="background: #8fa3b8; color: #8fa3b8;"></span>Alarm yok, doğru</div>
+      <p>Gerçek uçuş, iki dedektör de sessiz. Tüm 313 uçuşta <b>yanlış alarm %3,2</b>.</p></div>
+  </div>
+  <div class="tile scen" style="left: 362px; top: 180px; width: 266px; height: 316px; border-color: var(--sign);">
+    <img src="img/t2.png" alt="2 m/s, alarm 270 saniyede">
+    <div class="txt"><div class="big">2 m/s</div>
+      <div class="sub"><span class="lamp" style="background: #ff5a4e; color: #ff5a4e;"></span>270 s'de alarm</div>
+      <p>Konum 558 m kaymışken. Tüm uçuşlarda <b>%99,7 yakalandı</b>, medyan 280 s.</p></div>
+  </div>
+  <div class="tile scen" style="left: 652px; top: 180px; width: 266px; height: 316px;">
+    <img src="img/t3.png" alt="1 m/s, fark edilmedi">
+    <div class="txt"><div class="big">1 m/s</div>
+      <div class="sub"><span class="lamp" style="background: #f0a83a; color: #f0a83a;"></span>Fark edilmedi</div>
+      <p>15 dakika boyunca alarm yok, sinyal gürültüye karışıyor. Tüm uçuşlarda <b>%10,5</b>.</p></div>
+  </div>
+  <div class="tile scen" style="left: 942px; top: 180px; width: 266px; height: 316px;">
+    <img src="img/t4.png" alt="Akıllı 50 m/s, fark edilmedi">
+    <div class="txt"><div class="big">Akıllı, 50 m/s</div>
+      <div class="sub"><span class="lamp" style="background: #f0a83a; color: #f0a83a;"></span>Fark edilmedi</div>
+      <p>Konum 22,5 km kayıyor, hız ve yön buna uygun. Tüm uçuşlarda <b>%2,9</b>, yanlış alarm düzeyinde.</p></div>
+  </div>
+
+  <div class="wide navy" style="left: 72px; top: 512px; width: 500px; height: 94px;">
+    <span class="chip blk" style="border: 1px solid var(--sign);">İstanbul, yeniden eğitim yok</span><br>
+    Aynı 2 m/s kayma <b>200 s'de</b> yakalanıyor, ama yanlış alarm <b>%38,1</b>.
+  </div>
+  <div class="wide paper" style="left: 590px; top: 512px; width: 618px; height: 94px;">
+    <span class="chip">Araştırma sorusunun cevabı</span><br>
+    LSTM autoencoder <b>2 m/s</b> kaymayı <b>~280 s'de</b> yakalıyor. 1 m/s ve akıllı saldırı kaçıyor.
+  </div>
+
+  <div class="note" style="top: 630px; right: 400px; font-size: 15.5px;">Ekrandaki uçuş sunum için seçildi, oranlar 313 test uçuşunun tamamından. Aşama 1.</div>
+  <div class="thanks"><svg><use href="#plane"/></svg>Teşekkürler · Sorular?</div>
+  <div class="bar"><span>SAHTE UÇUŞ ROTASI TESPİTİ</span><span class="pg"><svg><use href="#plane"/></svg>10 / 10</span></div>
+</section>
+
+</body>
+</html>

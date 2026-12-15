@@ -118,7 +118,9 @@ on the test set to hide either result.
 - [ ] Stage 2: remaining ESSA days downloaded (done, 28 files), one full rerun
 - [x] Demo (`demo/demo.py`, matplotlib window, offline)
 - [x] Report draft (Claude Doc, Turkish, from `report/findings_tr.md`)
-- [ ] Slides
+- [x] Slides 9-10 (demo) added: `report/slides/`, 10-page PDF in `report/`
+- [x] Full check of report and slides; fixes in slides 5, 7, 8 and in the corrected docx
+- [x] Whole deck redesigned in one file (`report/slides/deck.html`, build with `build.py`), same text
 
 Keep this list up to date.
 

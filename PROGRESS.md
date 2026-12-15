@@ -2,6 +2,206 @@
 
 Newest entry on top.
 
+## 2026-12-15: error analysis task moved to Ahmed Faruk Er
+
+- On the user's request "hata analizi" moved from Ahmet Emin Çakır to Ahmed
+  Faruk Er in the team table: slide 1 (`report/slides/deck.html`) and the
+  report (`report/DerinOgrenmesiRapor_AhmedFarukEr_AhmetEminCakir.docx`,
+  table 1; only the two run texts changed, formatting kept).
+- The user renamed the outputs: the report is now that docx, the deck is
+  `report/DerinOgrenmesiSunum_AhmedFarukEr_AhmetEminCakir.pdf`. `build.py`
+  now writes to the new name. Slide 1 team table font 16.5 px and a
+  narrower stub so the longer task line fits on one line.
+- Nothing committed.
+
+## 2026-12-15: whole deck redesigned (aviation look), same text and numbers
+
+- User asked for a new design for all 10 slides (the old one looked like
+  every other generated deck), with small aircraft motifs; text and numbers
+  must stay the same.
+- All 10 slides are now one HTML page: `report/slides/deck.html` +
+  `deck.css` (fonts in `fonts/`: Barlow, Barlow Condensed, IBM Plex Mono, all
+  OFL; Inter only as fallback for arrows). Design: light chart background
+  with a lat/lon grid, night-blue slides 1, 4, 10; airport-sign section
+  labels (black number + yellow label); a red spoofed route drifting away
+  from the dotted true route with two small planes on every slide
+  (`img/route-light.svg`, `route-dark.svg`); slide 1 as a boarding pass
+  (ESSA -> MARMARA), slide 3 as a departures board, lists as ATC flight
+  strips. Plane icon: Material Icons "flight" (Apache 2.0), inline symbol.
+- Text kept word for word from the old slides 1-4, 6 (read from the original
+  PDF) and from the fixed slides 5, 7, 8, 9, 10. Only decorative labels
+  added (slide 1 stub: "Aşama 1", ESSA/MARMARA with airport names).
+  Checked: 25 key numbers found in the PDF text; every page checked by eye
+  for overlap.
+- `build.py` now prints deck.html alone with headless Chrome to
+  `report/Sahte uçuş rotası tespiti sunumu (10 sayfa).pdf` (10 pages,
+  960 x 540 pt, selectable text now) and writes slide_01..10.png (144 dpi).
+  The original 8-page PDF is no longer used by the build (left untouched).
+- Removed the old-style files: slides_5_7_8.html/.pdf, slides_9_10.html/.pdf,
+  style.css, img/plane.svg. `img/tracks.png` is now cropped to the plot.
+- Nothing committed.
+
+## 2026-12-15: review fixes applied: slides 5, 7, 8 rebuilt, report corrected
+
+- Slides 5, 7, 8 rebuilt in the deck style (`report/slides/slides_5_7_8.html`,
+  shared `style.css`, figures copied from results/ into `report/slides/img/`):
+  - 5: class balance box (training normal only; test 313 clean + 313
+    attacked per kind and rate); unit conversion moved to step 1 (it happens
+    at load); split caption shortened.
+  - 7: F1 added as its own figure (LSTM 0.983 at 2 m/s, 0.185 at 1 m/s;
+    physics 0.990 in the caption).
+  - 8: "ancak eşik yeniden ayarlanınca taşınabilir" (untested) replaced by
+    "eşik ayarlanmadan taşınamıyor, yeniden ayarlamayı denemedik".
+- `report/slides/build.py` renders both HTML files with headless Chrome and
+  merges slides 1-4, 6 (original PDF) with 5, 7, 8, 9, 10 into
+  `report/Sahte uçuş rotası tespiti sunumu (10 sayfa).pdf`; writes
+  slide_05/07/08/09/10.png. Needs pymupdf (not in requirements; used from a
+  scratch folder here).
+- Report corrected as a new file
+  `report/SahteUcus RotasiTespiti TeknikRapor (duzeltilmis).docx` (python-docx,
+  original untouched): header "15 Aralık 2026" (was "Dec 15, 2026 · @ahmet");
+  5.2 "LSTM ham özelliklerle başarısız" (not "Aynı LSTM"); 7.3 "Atlantik'in
+  batı ucunda (boylam -65)"; demo section rewritten for the current demo
+  (buttons, banner, cards with all-flight rates, start flight picked for the
+  show, prerequisites) and Figure 8 (demo screenshot) added. Checked by
+  exporting with Word to PDF: 18 pages, figure and caption in place.
+- If the report is edited further in the Claude Doc, the same changes must
+  be made there. Nothing committed.
+
+## 2026-12-15: review of the report (docx) and the 10-slide deck
+
+- Every number in `report/SahteUcus RotasiTespiti TeknikRapor.docx` and in
+  slides 1-8 checked against `results/` (preprocess summary, settings.csv,
+  loss CSV, offset_check, compare, marmara, error_analysis): all match.
+- Citations checked on arXiv: 2510.08333 (Ngamboé et al., xLSTM F1 98.9 %
+  vs transformer 94.3 %, latency 7.26 s, gradual attacks +82 ft / +1.9 kt /
+  +1 deg per message on OpenSky state vectors), 2109.04247 (Chevrot et al.,
+  DAE, one decoder per flight phase, beats three methods, data and code
+  public), 1906.07921 (Akerman, Habler, Shabtai, VizADS-B, ConvLSTM). All
+  as written. Habler 2018 and Fried & Last 2021 journal details not checked.
+- Found, not yet fixed (the report is a Claude Doc export, the deck is
+  image-only, both are edited at their source):
+  - report header "Dec 15, 2026 · @ahmet" is an export artefact;
+  - report 5.2 "Aynı LSTM ham özelliklerle başarısız": not the same network;
+  - report demo section describes the old demo (slider), lists too few
+    prerequisites, has no screenshot;
+  - report 7.3 "Atlantik'in batısında": the flight is at lon -65, i.e. the
+    western Atlantic;
+  - slides: no F1 anywhere (grading asks for it): LSTM 0.983, physics 0.990
+    at 2 m/s; class balance not on slide 5; slide 8 "ancak eşik yeniden
+    ayarlanınca taşınabilir" is untested.
+
+## 2026-12-15: slides 9-10 (demo), 10-page PDF
+
+- The deck `report/Sahte uçuş rotası tespiti sunumu.pdf` (8 pages, made
+  elsewhere) is image-only (scanned text layer), so pages 9-10 were built
+  separately in the same style and appended:
+  - source `report/slides/slides_9_10.html` (fonts Space Grotesk + Inter in
+    `report/slides/fonts/`, OFL; screenshot crops in `report/slides/img/`);
+    colours measured from the PDF: navy #14213d, orange #c65a14 / #f0954f,
+    cream #f6f5f0, card #1e2e52.
+  - rendered with headless Chrome (`--print-to-pdf`, 960x540 pt like the
+    deck) to `report/slides/slides_9_10.pdf` and `slide_09.png`,
+    `slide_10.png` (1920x1080).
+  - merged: `report/Sahte uçuş rotası tespiti sunumu (10 sayfa).pdf`
+    (pymupdf in a scratch folder, not added to requirements). The original
+    8-page PDF is unchanged.
+- Slide 9 "Canlı demo: kaymayı izle, alarmı gör": annotated demo
+  screenshot (2 m/s alarm) with 5 numbered parts, buttons, run command.
+- Slide 10 "Dört tıklama, tek cevap: sınır 2 m/s": 0 / 2 / 1 m/s and smart
+  50 m/s, each with this flight's outcome and the rate over all 313 test
+  flights (3.2 % FA; 99.7 %, median 280 s; 10.5 %; 2.9 %); Istanbul 2 m/s
+  200 s but FA 38.1 %; answer to the research question; thanks line.
+- Demo labels changed from simple/smart to basit/akıllı to match slides 2
+  and 7; screenshots and GIFs in `results/demo/` regenerated.
+- Next: full check of all 10 slides against the results. Nothing committed.
+
+## 2026-12-15: demo in Turkish, overall results on screen, backup files
+
+- Screen text of `demo/demo.py` now Turkish (user asked, audience is Turkish);
+  "simple", "smart" and "LSTM autoencoder" kept as in `report/findings_tr.md`.
+  Code and comments stay English. Numbers in Turkish format (558 m,
+  22.495 m, %99,7, 0,1x).
+- Each detector card shows this flight's result and, below it, the result
+  over all test flights for the same data, attack and rate, read from
+  `results/compare/summary.csv` / `results/marmara/summary.csv`
+  (e.g. ESSA simple 2 m/s: LSTM 99.7 %, median 280 s, false alarms 3.2 %;
+  smart 50 m/s: 2.9 % vs false alarms 3.2 %). Reason: the start flight was
+  picked for the show; this keeps the screen honest. Median delay is only
+  shown when at least half the cases are detected.
+- New `--movie file.gif` option (PillowWriter, 8 fps, 960x540); `--save` now
+  1920x1080.
+- Backup for the presentation in `results/demo/`: 1_no_attack,
+  2_simple_2ms_running, 3_simple_2ms_alarm, 4_simple_1ms_missed,
+  5_smart_50ms_missed, 6_istanbul_2ms_alarm (PNG), demo_simple_2ms.gif,
+  demo_smart_50ms.gif. All on the START_FLIGHT flights.
+- The demo needs `data/processed/` and `checkpoints/`, which are not in git:
+  it only runs on a machine that has run the pipeline (or got those folders).
+- Checked: pictures, one GIF frame, scripted window test (no errors).
+  Nothing committed.
+
+## 2026-12-15: demo score plot on a log axis, detector cards
+
+- Problem the user saw: at 5 m/s the LSTM line left the score plot (axis
+  fixed at 0-3). Score / threshold on the start flight, simple attack:
+  LSTM 0.2 / 0.4 / 1.8 / 33 / 268 / 1,473 / 11,711 at 0/1/2/5/10/20/50 m/s,
+  physics sum 0.4 ... 28. The LSTM error is a squared error, so it grows
+  roughly with the square of the drift.
+- Fix: log y axis (ticks 0.1x, 1x, 10x ...), range from 0.03 to 3x the run's
+  maximum, threshold line always at 1x; legend moved above the plot.
+- Detector results now in coloured cards (grey, red when the alarm rings);
+  Segoe UI font with DejaVu fallback for symbols.
+- Checked by pictures (0, 2, 5, 50 m/s; Marmara smart 20) and the scripted
+  window test (no errors).
+- Note for Q&A: the offset at the attack start is already 5 s x rate (e.g.
+  757 m 10 s after the start at 50 m/s), because `attacks.inject` uses the mean
+  velocity of each 10 s step and the drift is on from the start point.
+  Same in all experiments.
+
+## 2026-12-15: demo redesigned for the presentation
+
+- User found the first demo hard to read. `demo/demo.py` rewritten, same
+  detectors, same thresholds, same start flights:
+  - state banner on top: grey normal flight, amber attack not yet detected,
+    red "SPOOFING DETECTED after N s" with the offset at the alarm;
+  - close-up panel in metres around the aircraft: real vs broadcast dot and
+    the distance (2 m/s drift was invisible on the full map);
+  - info panel: attack, time since start, distance, alarm time per detector;
+  - one score timeline, each score divided by its threshold, 1 = alarm line;
+  - buttons instead of the slider: rates 0/1/2/5/10/20/50, simple/smart,
+    Stockholm/Istanbul, flight; each change replays from the start;
+  - airports marked on the map (Arlanda, Bromma, IST, SAW);
+  - `--frame` option with `--save`.
+- Checked: pictures at several frames (ESSA 2 m/s, rate 0, smart 50,
+  Marmara), and a scripted window test that clicks every control (TkAgg,
+  no errors). One replay takes ~18 s (~150 ms per frame on this laptop).
+- README demo section updated. Nothing committed.
+
+## 2026-12-15: demo run on the real data, three fixes
+
+- First run on the real data and weights (`--save` pictures): works.
+  Problems seen and fixed in `demo/demo.py`:
+  - map panel was a thin strip for north-south flights: limits now computed
+    so both axes have equal metres and fill the panel (true + broadcast track);
+  - threshold line was off the axis when the score stays low (smart attack):
+    y axis now at least 1.3x the threshold;
+  - default flight 0 was a bad example (ESSA: a flight near Cyprus; Marmara
+    flight 0 alarms with no attack). New `START_FLIGHT`: ESSA 286 (SAS080,
+    ~33 km from Arlanda, 219 deg of turning), Marmara 20 (39de54).
+- How they were picked (scan over all clean cases): no alarm from either
+  detector at 0 m/s and smart 50 m/s, LSTM alarm at 2 m/s; ESSA sorted by
+  distance from Arlanda. 298 of 313 ESSA and 178 of 307 Marmara flights pass
+  the first two conditions. Picked for the show, so README says it is an
+  illustration, not a result.
+- Values on the picked flights: ESSA 286 at 2 m/s: LSTM 270 s, physics 260 s,
+  1 m/s: no alarm. Marmara 20 at 2 m/s: LSTM 200 s, physics 210 s.
+- Seen in the demo: after a U-turn both scores drop below the threshold
+  again. Likely reason: the drift is always to the right of the track, so
+  during a turn the drift vectors inside one 5 min window point in different
+  directions and partly cancel in the sum (physics in east/north, cumres
+  rotated by one track for the whole window). Evaluation counts the first
+  alarm, so the results are not affected.
+
 ## 2026-12-15: live demo
 
 - New `demo/demo.py`: matplotlib window with a map of one recorded flight,

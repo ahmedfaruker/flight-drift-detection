@@ -95,14 +95,30 @@ committed either; the training commands rebuild them (seed 0).
 
 ```
 python demo/demo.py
-python demo/demo.py --data marmara --flight 5 --rate 2 --kind simple
+python demo/demo.py --data marmara --rate 5 --kind smart
+python demo/demo.py --save demo.png --frame 60      (one frame as a picture)
+python demo/demo.py --movie demo.gif                (whole run as a GIF)
 ```
 
-Opens a window with a map, a drift rate slider (0-50 m/s), simple or smart
-attack, ESSA test day or Marmara, and the live scores of the chosen LSTM
-autoencoder and the physics sum with their thresholds. Press Play to watch the
-flight; the aircraft turns red when the LSTM raises the alarm. Runs without
-internet, on the recorded test flights.
+The screen text is in Turkish (for the presentation). Each detector card also
+shows the result over all test flights for the same attack and rate (from
+`results/compare/summary.csv` or `results/marmara/summary.csv`), so the one
+flight on screen is not taken as the result. Backup pictures and GIFs, in
+case the demo cannot run during the presentation, are in `results/demo/`.
+
+Opens a 16:9 window. A coloured banner gives the state (grey: normal flight,
+amber: attack running but not detected, red: alarm). Below it: the map, a
+close-up of the real and the broadcast position with the distance in metres,
+an information panel, and a score timeline where each score is divided by its
+threshold on a log axis (above 1 = alarm). Buttons choose the drift rate (0, 1, 2, 5, 10,
+20, 50 m/s), simple or smart attack, Stockholm or Istanbul, and the flight;
+every change replays the flight from the start. Runs without internet, on the
+recorded test flights.
+
+It starts on a flight picked for the presentation (`START_FLIGHT` in
+`demo/demo.py`: no alarm without an attack, LSTM alarm at 2 m/s). This is an
+illustration; the rates over all flights are in `results/compare/` and
+`results/marmara/`.
 
 Needs `data/processed/test_cases.parquet` (`src/attacks.py`), optionally
 `marmara_cases.parquet` (`src/marmara.py`), and the LSTM weights in
