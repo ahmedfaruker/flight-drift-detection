@@ -2,7 +2,8 @@
 data/*
 !data/README.md
 
-# Model checkpoints
+# Model checkpoints (rebuilt by the training scripts)
+checkpoints/
 *.pt
 *.pth
 

@@ -1,0 +1,79 @@
+rows, cols: (2054693, 21)
+
+--- columns: dtype, missing % ---
+                             dtype  missing_%
+alert                         bool       0.00
+altitude                   float64      14.00
+callsign                       str       0.00
+day            datetime64[us, UTC]       0.00
+destination                    str      12.08
+firstseen      datetime64[us, UTC]       0.00
+geoaltitude                float64      14.70
+groundspeed                float64       6.74
+hour           datetime64[us, UTC]       0.00
+icao24                         str       0.00
+last_position  datetime64[us, UTC]       0.28
+lastseen       datetime64[us, UTC]       0.00
+latitude                   float64       0.28
+longitude                  float64       0.28
+onground                      bool       0.00
+origin                         str      10.86
+spi                           bool       0.00
+squawk                         str      25.80
+timestamp      datetime64[us, UTC]       0.00
+track                      float64       6.74
+vertical_rate              float64       6.74
+
+--- first rows ---
+                                              0                                 1                                 2
+alert                                     False                             False                             False
+altitude                                20650.0                           36000.0                           20425.0
+callsign                                 BLX134                            ETH714                            BLX134
+day                   2021-09-01 00:00:00+00:00         2021-09-01 00:00:00+00:00         2021-09-01 00:00:00+00:00
+destination                                ESSA                              ESSA                              ESSA
+firstseen             2021-08-31 20:52:29+00:00         2021-08-31 23:55:16+00:00         2021-08-31 20:52:29+00:00
+geoaltitude                             21225.0                           38525.0                           21000.0
+groundspeed                               298.0                             504.0                             297.0
+hour                  2021-09-01 00:00:00+00:00         2021-09-01 00:00:00+00:00         2021-09-01 00:00:00+00:00
+icao24                                   4ac8d8                            040030                            4ac8d8
+last_position  2021-08-31 23:59:54.754000+00:00  2021-08-31 23:59:58.625000+00:00  2021-09-01 00:00:01.913000+00:00
+lastseen              2021-09-01 00:18:56+00:00         2021-09-01 04:05:10+00:00         2021-09-01 00:18:56+00:00
+latitude                               58.82229                         30.608189                         58.831146
+longitude                             18.932556                         31.293787                         18.923596
+onground                                  False                             False                             False
+origin                                      NaN                               NaN                               NaN
+spi                                       False                             False                             False
+squawk                                     1733                              3342                              1733
+timestamp             2021-09-01 00:00:01+00:00         2021-09-01 00:00:01+00:00         2021-09-01 00:00:02+00:00
+track                                332.402704                        350.986022                        332.313337
+vertical_rate                           -1728.0                               0.0                           -1728.0
+
+--- numeric ranges ---
+                        min           50%            max
+altitude        -875.000000  34975.000000  126300.000000
+geoaltitude     -225.000000  35550.000000  127025.000000
+groundspeed        0.000000    403.000000     891.000000
+latitude          24.982957     56.775238      66.342545
+longitude        -22.355593     17.007972      55.648965
+track              0.000000    185.732495     359.889816
+vertical_rate -22336.000000      0.000000   17152.000000
+
+--- tracks grouped by ['icao24', 'callsign'] ---
+track count: 295
+points per track:
+count      295.0
+mean      6965.1
+std       4364.4
+min        535.0
+25%       3674.5
+50%       4804.0
+75%       9389.0
+max      21238.0
+
+most common time steps in seconds (share):
+timestamp
+1.0    0.994
+0.0    0.005
+2.0    0.000
+3.0    0.000
+4.0    0.000

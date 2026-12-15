@@ -1,0 +1,17 @@
+{
+ "features": [
+  "cum_along",
+  "cum_cross"
+ ],
+ "mean": [
+  4.340313911437988,
+  -0.9347321391105652
+ ],
+ "std": [
+  85.43408203125,
+  50.76945114135742
+ ],
+ "train_windows": 44229,
+ "val_windows": 15745,
+ "train_segments_dropped_glitch": 68
+}

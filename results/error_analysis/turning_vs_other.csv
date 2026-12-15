@@ -1,0 +1,25 @@
+detector,rate,flights,n,detection_rate
+cumres_lstm_h64_z8,1,other,292,0.09931506849315068
+cumres_lstm_h64_z8,1,turning (offset < 80 %),21,0.19047619047619047
+cumres_lstm_h64_z8,2,other,292,1.0
+cumres_lstm_h64_z8,2,turning (offset < 80 %),21,0.9523809523809523
+cumres_lstm_h64_z8,5,other,292,1.0
+cumres_lstm_h64_z8,5,turning (offset < 80 %),21,1.0
+cumres_lstm_h64_z8,10,other,292,1.0
+cumres_lstm_h64_z8,10,turning (offset < 80 %),21,1.0
+cumres_lstm_h64_z8,20,other,292,1.0
+cumres_lstm_h64_z8,20,turning (offset < 80 %),21,1.0
+cumres_lstm_h64_z8,50,other,292,1.0
+cumres_lstm_h64_z8,50,turning (offset < 80 %),21,1.0
+physics_sum,1,other,292,0.04794520547945205
+physics_sum,1,turning (offset < 80 %),21,0.19047619047619047
+physics_sum,2,other,292,1.0
+physics_sum,2,turning (offset < 80 %),21,0.9047619047619048
+physics_sum,5,other,292,1.0
+physics_sum,5,turning (offset < 80 %),21,1.0
+physics_sum,10,other,292,1.0
+physics_sum,10,turning (offset < 80 %),21,1.0
+physics_sum,20,other,292,1.0
+physics_sum,20,turning (offset < 80 %),21,1.0
+physics_sum,50,other,292,1.0
+physics_sum,50,turning (offset < 80 %),21,1.0
