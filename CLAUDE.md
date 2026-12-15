@@ -116,7 +116,9 @@ on the test set to hide either result.
 - [x] Baselines, then LSTM autoencoder (stage 1 trained; AEs weak, see PROGRESS)
 - [x] Evaluation and error analysis (stage 1; cumres round, Marmara, `results/error_analysis/`)
 - [ ] Stage 2: remaining ESSA days downloaded (done, 28 files), one full rerun
-- [ ] Demo, report, slides
+- [x] Demo (`demo/demo.py`, matplotlib window, offline)
+- [x] Report draft (Claude Doc, Turkish, from `report/findings_tr.md`)
+- [ ] Slides
 
 Keep this list up to date.
 

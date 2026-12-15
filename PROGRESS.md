@@ -2,6 +2,29 @@
 
 Newest entry on top.
 
+## 2026-12-15: live demo
+
+- New `demo/demo.py`: matplotlib window with a map of one recorded flight,
+  drift slider 0-50 m/s, simple/smart, ESSA test day 09-07 or Marmara, Play,
+  previous/next flight. Injects the attack with `attacks.inject` (start after
+  30 points, as in the evaluation), scores live with the chosen cumres LSTM
+  (`chosen.json`, `load_model`) and the physics sum, thresholds from
+  09-06. Nothing tuned. The aircraft turns red at the first LSTM alarm; the
+  status line shows the offset in metres and both alarm delays.
+- Offline: reads `data/processed/test_cases.parquet`,
+  `marmara_cases.parquet` (optional), `checkpoints/` and `results/`.
+  Command: `python demo/demo.py` (options `--data --flight --rate --kind`,
+  `--save file.png` for a picture without a window).
+- The src modules set matplotlib to "Agg" on import; the demo saves the
+  screen backend first and switches back.
+- Score axes are cut at 4x the threshold, so the crossing stays visible at
+  50 m/s.
+- Tested only on synthetic data (fake flights, a quickly trained LSTM) in a
+  separate environment: all controls run, simple 50 m/s alarms, smart 50 m/s
+  does not, rate 0 gives no alarm. Not yet run on the real data and weights.
+- README: demo section. Report draft written as a Claude Doc (Turkish).
+  Nothing committed.
+
 ## 2026-12-15: findings second full check (EN + TR)
 
 - Re-verified claims that came from estimates or from the review:

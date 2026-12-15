@@ -50,7 +50,7 @@ including failed attempts, is in [`PROGRESS.md`](PROGRESS.md).
 | `src/error_analysis.py` | False alarms, missed attacks, score histogram |
 | `results/` | Metrics (CSV, JSON) and plots (PNG) |
 | `report/findings.md`, `findings_tr.md` | Everything the report and slides need (English, Turkish) |
-| `demo/` | Live demo (not built yet) |
+| `demo/demo.py` | Live demo: drift a flight, watch the alarm |
 
 ## Setup
 
@@ -90,6 +90,23 @@ The Marmara recording is not in the repository. To record new data, set
 `OPENSKY_ID` and `OPENSKY_SECRET` (an OpenSky API client), then run
 `python scripts/record_marmara.py`. Model weights (`checkpoints/`) are not
 committed either; the training commands rebuild them (seed 0).
+
+## Live demo
+
+```
+python demo/demo.py
+python demo/demo.py --data marmara --flight 5 --rate 2 --kind simple
+```
+
+Opens a window with a map, a drift rate slider (0-50 m/s), simple or smart
+attack, ESSA test day or Marmara, and the live scores of the chosen LSTM
+autoencoder and the physics sum with their thresholds. Press Play to watch the
+flight; the aircraft turns red when the LSTM raises the alarm. Runs without
+internet, on the recorded test flights.
+
+Needs `data/processed/test_cases.parquet` (`src/attacks.py`), optionally
+`marmara_cases.parquet` (`src/marmara.py`), and the LSTM weights in
+`checkpoints/` (`src/train_cumres.py select`).
 
 ## Data
 
