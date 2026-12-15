@@ -1,0 +1,24 @@
+# Datasets are downloaded or recorded locally, see data/README.md
+data/*
+!data/README.md
+
+# Model checkpoints
+*.pt
+*.pth
+
+# Credentials
+.env
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
